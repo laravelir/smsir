@@ -27,6 +27,57 @@ Laravelir\SMSIR\Providers\SMSIRServiceProvider::class,
 php artisan smsir:install
 ```
 
+### Drivers
+
+Set the default driver in `.env`:
+
+```
+SMSIR_DRIVER=farazsms
+```
+
+#### Faraz SMS
+
+Official Faraz SMS driver using the REST API at [https://api.farazsms.com](https://api.farazsms.com).
+
+- Website: [https://farazsms.com](https://farazsms.com)
+- Docs: [https://docs.farazsms.com](https://docs.farazsms.com)
+
+Configure credentials in `.env`:
+
+```
+SMSIR_DRIVER=farazsms
+FARAZSMS_API_KEY=your-api-key
+FARAZSMS_LINE_NUMBER=your-line-number
+```
+
+Published config (`config/smsir.php`):
+
+```php
+'farazsms' => [
+    'api_key' => env('FARAZSMS_API_KEY', ''),
+    'line_number' => env('FARAZSMS_LINE_NUMBER', ''),
+    'base_url' => env('FARAZSMS_BASE_URL', 'https://api.farazsms.com'),
+    'number_format' => env('FARAZSMS_NUMBER_FORMAT', 'english'),
+],
+```
+
+Send a simple SMS:
+
+```php
+use Laravelir\SMSIR\Facades\SMSIR;
+
+SMSIR::driver('farazsms')->sendSimpleSMS('09120000000', 'Hello from Faraz SMS');
+```
+
+Send a pattern / OTP SMS:
+
+```php
+SMSIR::driver('farazsms')->sendPatternSMS('09120000000', 'pattern-code', [
+    'var1' => '123456',
+]);
+```
+
+Requests authenticate with the case-sensitive `Api-Key` header and JSON content type. Simple sends use `POST /ws/v1/sms/simple`; pattern sends use `POST /ws/v1/sms/pattern`. Account balance is available from `GET /ws/v1/account/balance`.
 
 ## Changelog
 

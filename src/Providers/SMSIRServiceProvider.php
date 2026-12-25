@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravelir\SMSIR\Console\Commands\InstallPackageCommand;
-use Laravelir\SMSIR\Facades\SMSIR;
+use Laravelir\SMSIR\Factory\DriverFactory;
+use Laravelir\SMSIR\SMSIRManager;
 
 class SMSIRServiceProvider extends ServiceProvider
 {
@@ -29,9 +30,17 @@ class SMSIRServiceProvider extends ServiceProvider
 
     private function registerFacades()
     {
-        $this->app->bind('smsir', function ($app) {
-            return new SMSIR();
+        $this->app->singleton('smsir', function ($app) {
+            $config = [];
+
+            if (isset($app['config'])) {
+                $config = $app['config']->get('smsir', []);
+            }
+
+            return new SMSIRManager(new DriverFactory(), $config);
         });
+
+        $this->app->alias('smsir', SMSIRManager::class);
     }
 
     private function registerCommands()

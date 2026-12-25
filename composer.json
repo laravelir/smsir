@@ -32,7 +32,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Laravelir\\SMSIR\\Tests\\": "tests"
+            "Laravelir\\SMSIR\\Tests\\": "tests/"
         }
     },
     "extra": {
@@ -47,6 +47,9 @@
     },
     "require": {
         "php": ">=7.4|^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6 || ^10.0"
     },
     "minimum-stability": "stable",
     "license": "MIT"
