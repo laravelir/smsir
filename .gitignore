@@ -7,3 +7,5 @@ composer.lock
 _ide_*
 .phpunit.result.cache
 
+
+.phpunit.cache

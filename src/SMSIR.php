@@ -2,7 +2,7 @@
 
 namespace Laravelir\SMSIR;
 
-class SMSIR
+class SMSIR extends SMSIRManager
 {
 
 }

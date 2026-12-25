@@ -6,6 +6,8 @@ All notable changes to `laravelir/smsir` will be documented in this file.
 
 #### Added
 
+- Official Faraz SMS driver (`farazsms`) with simple send, pattern/OTP send, and balance lookup.
+
 #### Edited
 
 #### Fixed

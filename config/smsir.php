@@ -24,5 +24,12 @@ return [
         'mediana' => [],
 
         'saharsms' => [],
+
+        'farazsms' => [
+            'api_key' => env('FARAZSMS_API_KEY', ''),
+            'line_number' => env('FARAZSMS_LINE_NUMBER', ''),
+            'base_url' => env('FARAZSMS_BASE_URL', 'https://api.farazsms.com'),
+            'number_format' => env('FARAZSMS_NUMBER_FORMAT', 'english'),
+        ],
     ],
 ];
